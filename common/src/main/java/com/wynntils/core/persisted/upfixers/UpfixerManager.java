@@ -32,6 +32,7 @@ import com.wynntils.core.persisted.upfixers.config.ItemStatInfoRollStyleUpfixer;
 import com.wynntils.core.persisted.upfixers.config.MapToMainMapRenamedConfigsUpfixer;
 import com.wynntils.core.persisted.upfixers.config.MaxItensityToMaxIntensityUpfixer;
 import com.wynntils.core.persisted.upfixers.config.MobTotemTimerOverlayFeatureToBonusTotemTimerOverlayFeature;
+import com.wynntils.core.persisted.upfixers.config.MountEnergyToMountTraitsOverlayUpfixer;
 import com.wynntils.core.persisted.upfixers.config.MythicBlockerToChestBlockerUpfixer;
 import com.wynntils.core.persisted.upfixers.config.MythicFoundToValuableFoundUpfixer;
 import com.wynntils.core.persisted.upfixers.config.NpcDialoguesOverlayConfigsMovedUpfixer;
@@ -111,6 +112,7 @@ public class UpfixerManager extends Manager {
         registerConfigUpfixer(new SkillPointLoadoutsToBuildLoadoutsUpfixer());
         registerConfigUpfixer(new AbilityCooldownRedirectToFeatureUpfixer());
         registerConfigUpfixer(new ItemStatInfoRollStyleUpfixer());
+        registerConfigUpfixer(new MountEnergyToMountTraitsOverlayUpfixer());
         registerConfigUpfixer(new ColorChatFormattingToCustomColorUpfixer());
 
         // Register storage upfixers here, in order of run priority
