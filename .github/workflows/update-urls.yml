@@ -22,12 +22,12 @@ jobs:
 
       - name: Update Urls
         run: |
-          wget -O common/src/main/resources/assets/wynntils/urls.json "https://raw.githubusercontent.com/Wynntils/Static-Storage/main/Data-Storage/urls.json"
+          wget -O src/main/resources/assets/wynntils/urls.json "https://raw.githubusercontent.com/Wynntils/Static-Storage/main/Data-Storage/urls.json"
 
       - name: Commit and push URL changes
         run: |
-          jq -e 'type == "array"' common/src/main/resources/assets/wynntils/urls.json > /dev/null
-          git add -- common/src/main/resources/assets/wynntils/urls.json
+          jq -e 'type == "array"' src/main/resources/assets/wynntils/urls.json > /dev/null
+          git add -- src/main/resources/assets/wynntils/urls.json
           if git diff --cached --quiet; then
             echo "No URL changes to commit."
             exit 0

@@ -25,7 +25,7 @@ jobs:
 
       - name: Commit and push translation changes
         run: |
-          git add -- common/src/main/resources/assets/wynntils/lang/*.json
+          git add -- src/main/resources/assets/wynntils/lang/*.json
           if git diff --cached --quiet; then
             echo "No translation changes to commit."
             exit 0

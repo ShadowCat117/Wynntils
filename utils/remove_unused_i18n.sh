@@ -1,6 +1,6 @@
 #!/bin/bash
 
-langs_dir="common/src/main/resources/assets/wynntils/lang"
+langs_dir="src/main/resources/assets/wynntils/lang"
 en_us="$langs_dir/en_us.json"
 
 # Get the staged version of en_us.json
