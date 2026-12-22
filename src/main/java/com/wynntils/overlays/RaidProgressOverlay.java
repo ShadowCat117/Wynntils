@@ -1,5 +1,5 @@
 /*
- * Copyright © Wynntils 2024-2025.
+ * Copyright © Wynntils 2024-2026.
  * This file is released under LGPLv3. See LICENSE for full license details.
  */
 package com.wynntils.overlays;
@@ -164,12 +164,11 @@ public class RaidProgressOverlay extends TextOverlay {
 
     private String getChallengePreview(int challengeNum) {
         String challengePreview;
-        String challengeName =
-                switch (challengeNum) {
-                    case 1 -> "Slimey Platform";
-                    case 2 -> "Gathering Room";
-                    default -> "Hammer Room";
-                };
+        String challengeName = switch (challengeNum) {
+            case 1 -> "Slimey Platform";
+            case 2 -> "Gathering Room";
+            default -> "Hammer Room";
+        };
 
         if (showMilliseconds.get()) {
             challengePreview = "§d" + challengeName + ": §b01:17.022";

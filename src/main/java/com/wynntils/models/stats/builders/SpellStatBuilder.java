@@ -1,5 +1,5 @@
 /*
- * Copyright © Wynntils 2023-2024.
+ * Copyright © Wynntils 2023-2026.
  * This file is released under LGPLv3. See LICENSE for full license details.
  */
 package com.wynntils.models.stats.builders;
@@ -49,14 +49,13 @@ public final class SpellStatBuilder extends StatBuilder<SpellStatType> {
         String apiUnit = unit == StatUnit.RAW ? "raw" : "";
         String loreUnit = unit == StatUnit.RAW ? "RAW" : "PCT";
         int spellNumber = spellType.getSpellNumber();
-        String spellNumberString =
-                switch (spellNumber) {
-                    case 1 -> "1st";
-                    case 2 -> "2nd";
-                    case 3 -> "3rd";
-                    case 4 -> "4th";
-                    default -> throw new IllegalArgumentException("Invalid spell number: " + spellNumber);
-                };
+        String spellNumberString = switch (spellNumber) {
+            case 1 -> "1st";
+            case 2 -> "2nd";
+            case 3 -> "3rd";
+            case 4 -> "4th";
+            default -> throw new IllegalArgumentException("Invalid spell number: " + spellNumber);
+        };
 
         return new SpellStatType(
                 "SPELL_" + spellType.name() + "_COST_" + unit.name(),

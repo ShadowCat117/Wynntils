@@ -181,14 +181,13 @@ public class LoadoutMigrationUpfixer implements Upfixer {
 
             String rawName = nameElement.getAsString();
             resolveGearInfo(rawName).ifPresent(gearInfo -> {
-                int slotIndex =
-                        switch (gearInfo.type()) {
-                            case HELMET -> 0;
-                            case CHESTPLATE -> 1;
-                            case LEGGINGS -> 2;
-                            case BOOTS -> 3;
-                            default -> -1;
-                        };
+                int slotIndex = switch (gearInfo.type()) {
+                    case HELMET -> 0;
+                    case CHESTPLATE -> 1;
+                    case LEGGINGS -> 2;
+                    case BOOTS -> 3;
+                    default -> -1;
+                };
 
                 if (slotIndex == -1) {
                     WynntilsMod.warn("Upfixer: unexpected gear type for armour " + rawName + ": " + gearInfo.type());
@@ -222,16 +221,13 @@ public class LoadoutMigrationUpfixer implements Upfixer {
 
             String rawName = nameElement.getAsString();
             resolveGearInfo(rawName).ifPresent(gearInfo -> {
-                Integer slotIndex =
-                        switch (gearInfo.type()) {
-                            case RING ->
-                                slots[0].encoded().isEmpty()
-                                        ? 0
-                                        : (slots[1].encoded().isEmpty() ? 1 : null);
-                            case BRACELET -> slots[2].encoded().isEmpty() ? 2 : null;
-                            case NECKLACE -> slots[3].encoded().isEmpty() ? 3 : null;
-                            default -> null;
-                        };
+                Integer slotIndex = switch (gearInfo.type()) {
+                    case RING ->
+                        slots[0].encoded().isEmpty() ? 0 : (slots[1].encoded().isEmpty() ? 1 : null);
+                    case BRACELET -> slots[2].encoded().isEmpty() ? 2 : null;
+                    case NECKLACE -> slots[3].encoded().isEmpty() ? 3 : null;
+                    default -> null;
+                };
 
                 if (slotIndex == null) {
                     WynntilsMod.warn(

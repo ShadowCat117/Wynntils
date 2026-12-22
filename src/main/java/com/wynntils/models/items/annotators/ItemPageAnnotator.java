@@ -28,13 +28,12 @@ public final class ItemPageAnnotator {
         int page = WynnItemParser.parseTooltipPage(stack);
 
         if (page == 0) {
-            Map<StatType, StatPossibleValues> ranges =
-                    switch (item) {
-                        case GearItem gear -> gear.getItemInfo().getVariableStatsMap();
-                        case CharmItem charm -> charm.getItemInfo().getVariableStatsMap();
-                        case CraftedGearItem crafted -> new HashMap<>();
-                        default -> null;
-                    };
+            Map<StatType, StatPossibleValues> ranges = switch (item) {
+                case GearItem gear -> gear.getItemInfo().getVariableStatsMap();
+                case CharmItem charm -> charm.getItemInfo().getVariableStatsMap();
+                case CraftedGearItem crafted -> new HashMap<>();
+                default -> null;
+            };
 
             WynnItemStatsParseResult stats = WynnItemParser.parseItemStackStatsPage(stack, ranges);
             if (item instanceof GearItem gear) {

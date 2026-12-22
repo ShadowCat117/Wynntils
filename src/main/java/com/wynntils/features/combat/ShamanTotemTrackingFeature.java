@@ -53,16 +53,15 @@ public class ShamanTotemTrackingFeature extends Feature {
         if (totem == null) return;
 
         int totemNumber = totem.getTotemNumber();
-        CustomColor color =
-                switch (totemNumber) {
-                    case 1 -> firstTotemColor.get();
-                    case 2 -> secondTotemColor.get();
-                    case 3 -> thirdTotemColor.get();
-                    case 4 -> fourthTotemColor.get();
-                    default ->
-                        throw new IllegalArgumentException(
-                                "totemNumber should be 1, 2, 3 or 4! (color switch in #onTotemSummoned in ShamanTotemTrackingFeature");
-                };
+        CustomColor color = switch (totemNumber) {
+            case 1 -> firstTotemColor.get();
+            case 2 -> secondTotemColor.get();
+            case 3 -> thirdTotemColor.get();
+            case 4 -> fourthTotemColor.get();
+            default ->
+                throw new IllegalArgumentException(
+                        "totemNumber should be 1, 2, 3 or 4! (color switch in #onTotemSummoned in ShamanTotemTrackingFeature");
+        };
 
         float[] hsb = color.asHSB();
         float brightnessShift = hsb[2] < 0.5f ? 0.9f : -0.9f;

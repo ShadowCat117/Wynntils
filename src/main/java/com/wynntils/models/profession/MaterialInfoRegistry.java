@@ -219,13 +219,12 @@ public class MaterialInfoRegistry {
             if (jsonObject == null || jsonObject.isJsonNull()) return chances;
 
             for (Map.Entry<String, JsonElement> entry : jsonObject.entrySet()) {
-                int tier =
-                        switch (entry.getKey()) {
-                            case "TIER_1" -> 1;
-                            case "TIER_2" -> 2;
-                            case "TIER_3" -> 3;
-                            default -> 0;
-                        };
+                int tier = switch (entry.getKey()) {
+                    case "TIER_1" -> 1;
+                    case "TIER_2" -> 2;
+                    case "TIER_3" -> 3;
+                    default -> 0;
+                };
 
                 chances.put(tier, entry.getValue().getAsInt());
             }

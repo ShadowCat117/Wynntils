@@ -120,13 +120,12 @@ public class IngredientInfoRegistry {
 
             String tierStr = JsonUtils.getNullableJsonString(json, "tier");
 
-            int tier =
-                    switch (tierStr) {
-                        case "TIER_1" -> 1;
-                        case "TIER_2" -> 2;
-                        case "TIER_3" -> 3;
-                        default -> 0;
-                    };
+            int tier = switch (tierStr) {
+                case "TIER_1" -> 1;
+                case "TIER_2" -> 2;
+                case "TIER_3" -> 3;
+                default -> 0;
+            };
 
             JsonObject requirements = JsonUtils.getNullableJsonObject(json, "requirements");
             int level = requirements.get("level").getAsInt();

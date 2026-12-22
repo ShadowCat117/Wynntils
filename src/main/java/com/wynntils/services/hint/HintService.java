@@ -100,13 +100,11 @@ public class HintService extends Service {
             }
 
             String value = matcher.group("value");
-            Component actionComponent =
-                    switch (hintAction) {
-                        case KEYBIND -> createKeybindPart(value);
-                        case TOGGLE_COMMAND, WYNNTILS_COMMAND ->
-                            createCommandPart(
-                                    hintAction.name().toLowerCase(Locale.ROOT).replace("_command", ""), value);
-                    };
+            Component actionComponent = switch (hintAction) {
+                case KEYBIND -> createKeybindPart(value);
+                case TOGGLE_COMMAND, WYNNTILS_COMMAND ->
+                    createCommandPart(hintAction.name().toLowerCase(Locale.ROOT).replace("_command", ""), value);
+            };
 
             if (actionComponent.equals(Component.empty())) {
                 return Component.empty();

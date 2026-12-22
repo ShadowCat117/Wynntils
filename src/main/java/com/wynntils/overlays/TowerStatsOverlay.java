@@ -1,5 +1,5 @@
 /*
- * Copyright © Wynntils 2024-2025.
+ * Copyright © Wynntils 2024-2026.
  * This file is released under LGPLv3. See LICENSE for full license details.
  */
 package com.wynntils.overlays;
@@ -11,8 +11,7 @@ import com.wynntils.utils.render.type.HorizontalAlignment;
 import com.wynntils.utils.render.type.VerticalAlignment;
 
 public class TowerStatsOverlay extends TextOverlay {
-    private static final String TEMPLATE =
-            """
+    private static final String TEMPLATE = """
                     §9✦ War Info: §3[§9{format_duration(time_in_war)}§3]
                     §f❖ Tower EHP: §b{tower_effective_hp:F0}
                     §f❖ Tower DPS: §b{range_low(tower_dps):F0}§8 - §b{range_high(tower_dps):F0}
@@ -22,8 +21,7 @@ public class TowerStatsOverlay extends TextOverlay {
                     §f❖ Estimated Time: §a{if_str(eq(estimated_time_to_finish_war;-1);"-";concat(str(int(estimated_time_to_finish_war));"s"))}
                     """;
 
-    private static final String PREVIEW_TEMPLATE =
-            """
+    private static final String PREVIEW_TEMPLATE = """
                     §9✦ War Info: §3[§923s§3]
                     §f❖ Tower EHP: §b12000
                     §f❖ Tower DPS: §b1200§8 - §b2000
